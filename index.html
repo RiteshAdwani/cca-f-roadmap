@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCA-F — Roadmap & Prep Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0e2438;
+    --navy-deep:#081726;
+    --blue-line:#2f5a80;
+    --blue-line-soft:#1d4e7633;
+    --paper:#f6f1e4;
+    --paper-dim:#ece4d1;
+    --ink:#1c2430;
+    --ink-soft:#4a5566;
+    --amber:#e3a23c;
+    --cyan:#8fd0ec;
+    --red-pin:#c1573a;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--navy-deep);
+    color:var(--paper);
+    font-family:'Source Serif 4', serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+
+  /* ---------- Blueprint grid texture ---------- */
+  .grid-bg{
+    background-image:
+      linear-gradient(var(--blue-line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--blue-line-soft) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-color:var(--navy);
+  }
+
+  /* ---------- Layout ---------- */
+  .shell{
+    display:grid;
+    grid-template-columns: 260px 1fr;
+    min-height:100vh;
+  }
+  @media (max-width: 860px){
+    .shell{grid-template-columns: 1fr;}
+    .sidebar{position:relative; height:auto; width:100%;}
+  }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{
+    position:sticky; top:0; align-self:start; height:100vh;
+    background:var(--navy-deep);
+    border-right:1px solid var(--blue-line);
+    padding:28px 0 20px;
+    overflow-y:auto;
+  }
+  .brand{
+    padding:0 22px 22px;
+    border-bottom:1px solid var(--blue-line);
+    margin-bottom:10px;
+  }
+  .brand .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.14em;
+    color:var(--cyan);
+    text-transform:uppercase;
+  }
+  .brand h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:20px;
+    line-height:1.25;
+    margin:8px 0 0;
+    color:var(--paper);
+    font-weight:600;
+  }
+  nav.sheetlist{padding:6px 0;}
+  nav.sheetlist a{
+    display:flex; gap:10px; align-items:baseline;
+    padding:10px 22px;
+    text-decoration:none;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:13.5px;
+    color:#b9c6d6;
+    border-left:2px solid transparent;
+    transition:all .15s ease;
+  }
+  nav.sheetlist a .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--blue-line);
+    min-width:22px;
+  }
+  nav.sheetlist a:hover{ color:var(--paper); background:rgba(255,255,255,.03); }
+  nav.sheetlist a.active{
+    color:var(--amber);
+    border-left-color:var(--amber);
+    background:rgba(227,162,60,.07);
+  }
+  nav.sheetlist a.active .num{ color:var(--amber); }
+
+  .sidebar-foot{
+    padding:16px 22px 4px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    color:#5c728a;
+    letter-spacing:.06em;
+    border-top:1px solid var(--blue-line);
+    margin-top:10px;
+  }
+
+  /* ---------- Main ---------- */
+  main{ padding: 48px 6vw 100px; }
+  .sheet{
+    max-width: 900px;
+    margin: 0 auto 64px;
+    scroll-margin-top: 30px;
+  }
+
+  /* Title block, like an architectural drawing stamp */
+  .titleblock{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    border-bottom:2px solid var(--blue-line);
+    padding-bottom:10px;
+    margin-bottom:26px;
+  }
+  .titleblock .sheetno{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--cyan);
+    letter-spacing:.1em;
+  }
+  .titleblock h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: clamp(26px, 3.4vw, 38px);
+    margin:4px 0 0;
+    color:var(--paper);
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .titleblock .scale{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:#5c728a;
+    text-align:right;
+    line-height:1.6;
+  }
+
+  /* Paper card = a "spec sheet" pinned to the board */
+  .card{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:var(--radius);
+    padding:26px 28px;
+    box-shadow: 0 14px 30px rgba(0,0,0,.35);
+    position:relative;
+  }
+  .card + .card{ margin-top:18px; }
+  .card p{ line-height:1.65; font-size:15.5px; color:var(--ink); margin:0 0 12px;}
+  .card p:last-child{margin-bottom:0;}
+  .card h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:16.5px;
+    margin:0 0 10px;
+    color:var(--ink);
+    font-weight:600;
+  }
+  .card .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--red-pin);
+    margin-bottom:8px;
+    display:block;
+  }
+  .lede{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:16px;
+    color:#cfe0ee;
+    max-width:640px;
+    line-height:1.55;
+    margin-bottom:22px;
+  }
+
+  /* pin / stamp corner accents */
+  .card::before{
+    content:"";
+    position:absolute; top:10px; right:10px;
+    width:7px; height:7px; border-radius:50%;
+    background:var(--red-pin);
+    box-shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+
+  /* Fact strip */
+  .factgrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(140px,1fr));
+    gap:14px;
+    margin-top:6px;
+  }
+  .fact{
+    border:1px dashed #b9ac8f;
+    padding:12px 14px;
+    background:#fbf8ef;
+  }
+  .fact .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px; letter-spacing:.08em; text-transform:uppercase;
+    color:#8a7a58; display:block; margin-bottom:6px;
+  }
+  .fact .v{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:18px; font-weight:600; color:var(--ink);
+    line-height:1.25;
+  }
+  .fact .v small{font-family:'Source Serif 4',serif; font-size:12px; font-weight:400; color:var(--ink-soft); display:block; margin-top:2px;}
+
+  /* Domain floor plan (signature element) */
+  .floorplan-wrap{ margin-top:8px; }
+  .floorplan-wrap svg{ width:100%; height:auto; display:block; }
+  .domain-legend{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:10px; margin-top:18px;
+  }
+  .domain-legend .item{
+    display:flex; gap:10px; align-items:flex-start;
+    padding:10px 12px; background:#fbf8ef; border:1px solid #ded2b3;
+  }
+  .domain-legend .swatch{width:12px; height:12px; margin-top:4px; flex:0 0 auto;}
+  .domain-legend .label{font-family:'Space Grotesk', sans-serif; font-size:13.5px; font-weight:600; color:var(--ink);}
+  .domain-legend .pct{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--red-pin);}
+  .domain-legend .desc{font-size:13px; color:var(--ink-soft); margin-top:3px; line-height:1.5;}
+
+  /* Scenario grid */
+  .scenario-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:14px; margin-top:8px;
+  }
+  .scenario{
+    border:1px solid #ded2b3;
+    background:#fbf8ef;
+    padding:16px 16px 14px;
+    position:relative;
+  }
+  .scenario .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px; letter-spacing:.08em; color:var(--red-pin);
+    display:block; margin-bottom:8px;
+  }
+  .scenario h4{
+    font-family:'Space Grotesk', sans-serif; font-size:14.5px; margin:0 0 6px; color:var(--ink);
+  }
+  .scenario p{font-size:13px; color:var(--ink-soft); margin:0; line-height:1.5;}
+  .scenario svg{position:absolute; top:14px; right:14px; width:26px; height:26px; opacity:.55;}
+
+  .note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; color:#8a7a58; margin-top:16px; line-height:1.6;
+  }
+
+  /* Checklist */
+  .checklist{list-style:none; margin:0; padding:0;}
+  .checklist li{
+    display:flex; gap:10px; align-items:flex-start;
+    padding:9px 0; border-bottom:1px solid #e4d9bd;
+    font-size:14.5px;
+  }
+  .checklist li:last-child{border-bottom:none;}
+  .checklist .box{
+    width:15px; height:15px; border:1.5px solid var(--ink); margin-top:2px; flex:0 0 auto; position:relative;
+  }
+  .checklist .box.done::after{
+    content:""; position:absolute; left:2px; top:-1px;
+    width:8px; height:8px; border-right:2px solid var(--red-pin); border-bottom:2px solid var(--red-pin);
+    transform:rotate(45deg);
+  }
+  .checklist .meta{font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:#8a7a58; margin-left:auto; padding-left:12px; white-space:nowrap;}
+
+  .twocol{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media (max-width:640px){.twocol{grid-template-columns:1fr;}}
+
+  /* Timeline / schedule bars */
+  .phase{margin-bottom:14px;}
+  .phase-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;}
+  .phase-head .name{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:14px; color:var(--ink);}
+  .phase-head .weeks{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--red-pin);}
+  .bar-track{height:10px; background:#e4d9bd; position:relative; overflow:hidden;}
+  .bar-fill{height:100%; background:var(--blue-line);}
+  .phase p{font-size:13.5px; color:var(--ink-soft); margin:8px 0 0; line-height:1.55;}
+
+  /* out-of-scope cards */
+  .scope-grid{
+    display:grid; grid-template-columns:repeat(2, 1fr);
+    gap:16px; margin-top:18px;
+  }
+  @media (max-width:640px){.scope-grid{grid-template-columns:1fr;}}
+  .scope-card{
+    background:var(--paper);
+    border:1px solid #ded2b3;
+    border-left:3px solid var(--red-pin);
+    padding:20px 22px;
+    box-shadow:0 10px 22px rgba(0,0,0,.28);
+  }
+  .scope-head{ display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+  .scope-head svg{ width:26px; height:26px; flex:0 0 auto; }
+  .scope-head h3{
+    font-family:'Space Grotesk', sans-serif; font-size:15.5px; font-weight:600;
+    color:var(--ink); margin:0;
+  }
+  .scope-count{
+    font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--red-pin);
+  }
+  .scope-card ul{ margin:0; padding-left:18px; }
+  .scope-card li{ font-size:13.5px; color:var(--ink-soft); line-height:1.55; margin-bottom:7px; }
+  .scope-card li:last-child{ margin-bottom:0; }
+
+  table.spec{width:100%; border-collapse:collapse; margin-top:6px;}
+  table.spec th, table.spec td{
+    text-align:left; padding:10px 10px; font-size:13.5px; border-bottom:1px solid #e4d9bd; vertical-align:top;
+  }
+  table.spec th{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+    color:#8a7a58; font-weight:500;
+  }
+  table.spec tr:last-child td{border-bottom:none;}
+  /* course cards (Sheet 02) */
+  .course-grid{
+    display:grid; grid-template-columns:repeat(2, 1fr);
+    gap:16px; margin-top:18px;
+  }
+  @media (max-width:640px){.course-grid{grid-template-columns:1fr;}}
+  .course-card{
+    display:block;
+    background:var(--paper);
+    border:1px solid #ded2b3;
+    border-radius:10px;
+    padding:20px 22px;
+    text-decoration:none;
+    color:var(--ink);
+    box-shadow:0 10px 22px rgba(0,0,0,.25);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .course-card:hover{ transform:translateY(-2px); box-shadow:0 16px 28px rgba(0,0,0,.32); }
+  .course-card.featured{ border:1.5px solid var(--ink); }
+  .course-top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; }
+  .course-icon{
+    width:42px; height:42px; border:1px solid #ded2b3; border-radius:9px;
+    display:flex; align-items:center; justify-content:center; background:#fbf8ef;
+    flex:0 0 auto;
+  }
+  .course-icon svg{ width:22px; height:22px; }
+  .course-ext{ width:16px; height:16px; opacity:.55; margin-top:4px; }
+  .course-card h4{
+    font-family:'Space Grotesk', sans-serif; font-size:15.5px; font-weight:600;
+    margin:0 0 8px; color:var(--ink); line-height:1.35;
+  }
+  .level-pill{
+    display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:10px;
+    letter-spacing:.04em; background:#e4d9bd; color:#5c4e30;
+    padding:3px 9px; border-radius:20px; margin-bottom:10px;
+  }
+  .course-card p{ font-size:13px; color:var(--ink-soft); margin:0; line-height:1.55; }
+  .course-card.secondary{ opacity:.92; }
+  .course-card.secondary .course-icon{ background:#f1ecdc; }
+
+  .subhead{
+    font-family:'Space Grotesk', sans-serif; font-size:13px; font-weight:600;
+    letter-spacing:.04em; text-transform:uppercase; color:var(--cyan);
+    margin:26px 0 4px;
+  }
+
+  /* step flow (Sheet 06) */
+  .stepflow{ margin-top:18px; position:relative; }
+  .step{ display:flex; gap:18px; position:relative; padding-bottom:26px; }
+  .step:last-child{ padding-bottom:0; }
+  .step::before{
+    content:""; position:absolute; left:15px; top:34px; bottom:0;
+    width:1px; background:#d8cba9;
+  }
+  .step:last-child::before{ display:none; }
+  .step-num{
+    flex:0 0 auto; width:32px; height:32px; border-radius:50%;
+    background:var(--ink); color:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:600;
+    position:relative; z-index:1;
+  }
+  .step-body h4{
+    font-family:'Space Grotesk', sans-serif; font-size:15px; font-weight:600;
+    margin:2px 0 6px; color:var(--ink);
+  }
+  .step-body p{ font-size:14px; color:var(--ink-soft); line-height:1.6; margin:0; }
+  .inline-link{
+    color:var(--red-pin); text-decoration:none; font-weight:600;
+    display:inline-flex; align-items:center; gap:4px; white-space:nowrap;
+  }
+  .inline-link svg{ width:12px; height:12px; }
+  .inline-link:hover{ text-decoration:underline; }
+
+  /* case files (Sheet 07) */
+  .case-list{ display:flex; flex-direction:column; gap:12px; margin-top:16px; }
+  details.case{
+    background:var(--paper);
+    border:1px solid #ded2b3;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 8px 18px rgba(0,0,0,.22);
+  }
+  details.case summary{
+    list-style:none;
+    display:flex; align-items:center; gap:14px;
+    padding:16px 20px;
+    cursor:pointer;
+    font-family:'Space Grotesk', sans-serif;
+    color:var(--ink);
+  }
+  details.case summary::-webkit-details-marker{ display:none; }
+  .case-num{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:600;
+    color:var(--red-pin); border:1px solid var(--red-pin); border-radius:4px;
+    padding:3px 7px; flex:0 0 auto;
+  }
+  .case-symptom{ flex:1; font-size:14.5px; line-height:1.45; }
+  .case-toggle{
+    flex:0 0 auto; width:24px; height:24px; border-radius:50%;
+    border:1px solid #c8b98d; display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace; font-size:15px; color:#8a7a58;
+    transition:transform .2s ease;
+  }
+  details.case[open] .case-toggle{ transform:rotate(45deg); }
+  details.case[open]{ border-color:var(--ink); }
+  .case-body{
+    padding:0 20px 20px 20px;
+    display:flex; flex-direction:column; gap:10px;
+    border-top:1px dashed #e4d9bd;
+    margin-top:2px; padding-top:16px;
+  }
+  .trap, .fix{
+    font-size:13.5px; line-height:1.55; padding:10px 14px; border-radius:6px;
+  }
+  .trap{ background:rgba(193,87,58,.08); color:var(--ink); border-left:3px solid var(--red-pin); }
+  .fix{ background:rgba(60,120,80,.09); color:var(--ink); border-left:3px solid #3c7850; }
+  .trap .tag, .fix .tag{
+    display:block; font-family:'IBM Plex Mono', monospace; font-size:9.5px;
+    letter-spacing:.08em; text-transform:uppercase; margin-bottom:4px;
+  }
+  .trap .tag{ color:var(--red-pin); }
+  .fix .tag{ color:#3c7850; }
+  details.case code{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px;
+    background:#e4d9bd; padding:1px 5px; border-radius:3px;
+  }
+
+  /* exam day cards (Sheet 09) */
+  .day-grid{
+    display:grid; grid-template-columns:repeat(2, 1fr);
+    gap:16px; margin-top:18px;
+  }
+  @media (max-width:640px){.day-grid{grid-template-columns:1fr;}}
+  .day-card{
+    background:var(--paper);
+    border:1px solid #ded2b3;
+    border-left:3px solid var(--amber);
+    padding:20px 22px;
+    box-shadow:0 10px 22px rgba(0,0,0,.25);
+    color:var(--ink);
+  }
+  .day-card.wide{ grid-column:1 / -1; }
+  .day-head{ display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+  .day-icon{
+    width:38px; height:38px; border:1px solid #ded2b3; border-radius:8px;
+    display:flex; align-items:center; justify-content:center; background:#fbf8ef;
+    flex:0 0 auto;
+  }
+  .day-icon svg{ width:20px; height:20px; }
+  .day-card h3{
+    font-family:'Space Grotesk', sans-serif; font-size:15.5px; font-weight:600;
+    color:var(--ink); margin:0;
+  }
+  .day-card .checklist li{ font-size:13.5px; padding:8px 0; color:var(--ink); }
+
+  /* scenario card extras (Sheet 03) */
+  .scenario .tests{
+    font-size:12.5px; color:var(--red-pin); font-style:italic;
+    margin-top:8px !important; line-height:1.5;
+  }
+  .dchips-sm{ display:flex; gap:6px; margin-top:12px; }
+  .dchip-sm{
+    font-family:'IBM Plex Mono', monospace; font-size:9.5px; font-weight:600;
+    color:#f6f1e4; padding:2px 6px; border-radius:3px;
+  }
+
+  /* domain detail accordion (Sheet 04) */
+  .domain-detail-list{ display:flex; flex-direction:column; gap:12px; margin-top:18px; }
+  details.domain-detail{
+    background:var(--paper);
+    border:1px solid #ded2b3;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 8px 18px rgba(0,0,0,.22);
+  }
+  details.domain-detail summary{
+    list-style:none;
+    display:flex; align-items:center; gap:12px;
+    padding:16px 20px;
+    cursor:pointer;
+  }
+  details.domain-detail summary::-webkit-details-marker{ display:none; }
+  .dd-swatch{ width:14px; height:14px; border-radius:50%; flex:0 0 auto; }
+  .dd-title{
+    font-family:'Space Grotesk', sans-serif; font-size:15px; font-weight:600;
+    color:var(--ink); flex:1;
+  }
+  .dd-pct{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--red-pin);
+    flex:0 0 auto;
+  }
+  details.domain-detail[open]{ border-color:var(--ink); }
+  .dd-body{
+    padding:0 20px 20px; border-top:1px dashed #e4d9bd; margin-top:2px; padding-top:14px;
+  }
+  .dd-intent{
+    font-family:'Space Grotesk', sans-serif; font-size:13.5px; font-weight:500;
+    color:var(--ink-soft); margin:0 0 12px; line-height:1.5;
+  }
+  .dd-body ul{ margin:0; padding-left:18px; }
+  .dd-body li{ font-size:13.5px; color:var(--ink); line-height:1.6; margin-bottom:9px; }
+  .dd-body li:last-child{ margin-bottom:0; }
+  .dd-body code{
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    background:#e4d9bd; padding:1px 5px; border-radius:3px;
+  }
+
+  /* Q&A closing icons (Sheet 10) */
+  .qna-icons{ display:flex; justify-content:center; gap:14px; margin-bottom:18px; }
+  .qna-icon{
+    width:44px; height:44px; border:1px solid #ded2b3; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; background:#fbf8ef;
+  }
+  .qna-icon svg{ width:22px; height:22px; }
+  .day-card .checklist .box{ width:14px; height:14px; margin-top:3px; }
+  .fillin{color:#a99a78; font-style:italic;}
+
+  /* pie chart (difficulty) */
+  .pie-wrap{ display:flex; align-items:center; gap:36px; flex-wrap:wrap; margin-top:10px; }
+  .pie-svg{ width:220px; height:220px; flex:0 0 auto; }
+  .pie-legend{ display:flex; flex-direction:column; gap:16px; min-width:230px; flex:1; }
+  .pie-item{ display:flex; gap:12px; align-items:flex-start; }
+  .pie-swatch{ width:14px; height:14px; border-radius:50%; margin-top:4px; flex:0 0 auto; }
+  .pie-label{ font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:15px; color:var(--ink); }
+  .pie-pct{ font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:13px; color:var(--red-pin); margin-left:6px; }
+  .pie-desc{ font-size:13px; color:var(--ink-soft); margin-top:2px; line-height:1.5; }
+
+  /* difficulty gauge */
+  .gauge-row{display:flex; align-items:center; gap:14px; margin-bottom:12px;}
+  .gauge-label{width:120px; font-family:'Space Grotesk', sans-serif; font-size:13.5px; font-weight:600; color:var(--ink);}
+  .gauge-track{flex:1; height:14px; background:#e4d9bd; position:relative;}
+  .gauge-fill{height:100%;}
+  .gauge-val{width:70px; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--red-pin);}
+
+  /* hero / cover sheet */
+  .cover{
+    min-height:88vh; display:flex; flex-direction:column; justify-content:center;
+    max-width:1180px; margin:0 auto;
+  }
+  .cover-grid{
+    display:grid; grid-template-columns:1.15fr 0.85fr; align-items:center; gap:20px;
+  }
+  @media (max-width:900px){
+    .cover-grid{ grid-template-columns:1fr; }
+    .cover-emblem{ order:-1; max-width:280px; margin:0 auto 10px; }
+  }
+  .cover-emblem svg{ width:100%; height:auto; display:block; }
+  .cover-emblem .rotor{
+    animation: spin 60s linear infinite;
+    transform-origin:200px 200px;
+  }
+  @keyframes spin{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
+  .cover .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.16em; color:var(--cyan); text-transform:uppercase;
+  }
+  .cover h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(40px, 7vw, 76px);
+    line-height:1.02;
+    margin:14px 0 6px;
+    font-weight:700;
+    color:var(--paper);
+    letter-spacing:-0.02em;
+  }
+  .cover .sub{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(16px,2vw,20px);
+    color:#a9bccd; margin-bottom:34px; max-width:620px; line-height:1.5;
+  }
+  .cover .stamp{
+    display:inline-flex; align-items:center; gap:10px;
+    border:1.5px solid var(--amber); color:var(--amber);
+    padding:8px 16px; font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.08em;
+    transform:rotate(-1.5deg); width:fit-content; margin-bottom:40px;
+  }
+  .coord-line{
+    display:flex; gap:30px; flex-wrap:wrap;
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:#5c728a;
+    border-top:1px solid var(--blue-line); padding-top:16px;
+  }
+  .coord-line b{color:var(--cyan); font-weight:500;}
+
+  footer.end{
+    text-align:center; padding:40px 20px 70px; color:#5c728a;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.06em;
+  }
+
+  ::selection{ background:var(--amber); color:var(--navy-deep); }
+</style>
+</head>
+<body class="grid-bg">
+<div class="shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="tag">Session Guide</span>
+      <h1>CCA-F Roadmap<br>&amp; Prep Guide</h1>
+    </div>
+    <nav class="sheetlist" id="navlist">
+      <a href="#sheet-00"><span class="num">00</span>Welcome</a>
+      <a href="#sheet-01"><span class="num">01</span>About the Exam</a>
+      <a href="#sheet-02"><span class="num">02</span>Courses First</a>
+      <a href="#sheet-03"><span class="num">03</span>The 6 Scenarios</a>
+      <a href="#sheet-04"><span class="num">04</span>The 5 Domains</a>
+      <a href="#sheet-05"><span class="num">05</span>Out of Scope</a>
+      <a href="#sheet-06"><span class="num">06</span>Study Plan</a>
+      <a href="#sheet-07"><span class="num">07</span>Repeat Patterns</a>
+      <a href="#sheet-08"><span class="num">08</span>Difficulty Map</a>
+      <a href="#sheet-09"><span class="num">09</span>Exam Day</a>
+      <a href="#sheet-10"><span class="num">10</span>Q&amp;A</a>
+    </nav>
+    <div class="sidebar-foot">DRAWN FOR TEAM WALKTHROUGH<br>REV. AUG 2026 — VERIFY DATES ON ANTHROPIC.COM</div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main>
+
+    <!-- 00 COVER -->
+    <section class="sheet cover" id="sheet-00">
+      <div class="cover-grid">
+        <div class="cover-text">
+          <h1>CCA-F<br>Roadmap &amp; Prep Guide</h1>
+          <p class="sub">A walkthrough of the Claude Certified Architect — Foundations exam: what it tests, how it's structured, and how our team should prepare — start to certificate.</p>
+        </div>
+
+        <div class="cover-emblem" aria-hidden="true">
+          <svg viewBox="0 0 400 400">
+            <defs>
+              <path id="ringpath" d="M 200,200 m -160,0 a 160,160 0 1,1 320,0 a 160,160 0 1,1 -320,0"/>
+            </defs>
+            <circle cx="200" cy="200" r="188" fill="none" stroke="#2f5a80" stroke-width="1"/>
+            <circle class="rotor" cx="200" cy="200" r="160" fill="none" stroke="#2f5a80" stroke-width="1.5" stroke-dasharray="2 6"/>
+            <text class="rotor" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="4" fill="#8fd0ec">
+              <textPath href="#ringpath" startOffset="0%">CLAUDE CERTIFIED ARCHITECT &#8226; FOUNDATIONS &#8226; CCA-F &#8226; </textPath>
+            </text>
+            <!-- protractor ticks -->
+            <g class="rotor" stroke="#3f6d92" stroke-width="1.5">
+              <line x1="200" y1="46" x2="200" y2="60"/>
+              <line x1="200" y1="340" x2="200" y2="354"/>
+              <line x1="46" y1="200" x2="60" y2="200"/>
+              <line x1="340" y1="200" x2="354" y2="200"/>
+              <line x1="87" y1="87" x2="97" y2="97"/>
+              <line x1="313" y1="87" x2="303" y2="97"/>
+              <line x1="87" y1="313" x2="97" y2="303"/>
+              <line x1="313" y1="313" x2="303" y2="303"/>
+            </g>
+            <circle cx="200" cy="200" r="118" fill="none" stroke="#2f5a80" stroke-width="1"/>
+            <!-- central architectural motif: stepped elevation -->
+            <g transform="translate(200,208)">
+              <rect x="-70" y="10" width="140" height="10" fill="#7fc4e6" opacity=".9"/>
+              <rect x="-52" y="-24" width="34" height="34" fill="none" stroke="#8fd0ec" stroke-width="2.5"/>
+              <rect x="-10" y="-42" width="34" height="52" fill="none" stroke="#e3a23c" stroke-width="2.5"/>
+              <rect x="30" y="-14" width="34" height="24" fill="none" stroke="#8fd0ec" stroke-width="2.5"/>
+              <line x1="-70" y1="-52" x2="-70" y2="20" stroke="#3f6d92" stroke-width="1" stroke-dasharray="1 4"/>
+              <line x1="70" y1="-52" x2="70" y2="20" stroke="#3f6d92" stroke-width="1" stroke-dasharray="1 4"/>
+              <text x="0" y="-58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5c728a">SCALE 1:1</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 ABOUT THE EXAM -->
+    <section class="sheet" id="sheet-01">
+      <div class="titleblock">
+        <div>
+          <span class="sheetno">SHEET 01 / 10</span>
+          <h2>About the Exam</h2>
+        </div>
+        <div class="scale">SCOPE: FORMAT<br>&amp; STRUCTURE</div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Exam Snapshot</span>
+        <p>The Claude Certified Architect — Foundations (CCA-F, also written CCAR-F) is Anthropic's proctored, scenario-based certification for people who design and build production systems with Claude. It is not a trivia test — every item drops you into a realistic production situation and asks for the correct architectural call.</p>
+        <div class="factgrid">
+          <div class="fact"><span class="k">Role</span><div class="v">Architect <small>Foundations level</small></div></div>
+          <div class="fact"><span class="k">Questions</span><div class="v">60 <small>single &amp; multi-response MCQ, 4 options each</small></div></div>
+          <div class="fact"><span class="k">Length</span><div class="v">120 min <small>~135 min total seat time</small></div></div>
+          <div class="fact"><span class="k">Passing score</span><div class="v">720 <small>out of 1000, scaled</small></div></div>
+          <div class="fact"><span class="k">Question style</span><div class="v">Scenario-based <small>4 of 6 case contexts, ~15 Q each</small></div></div>
+          <div class="fact"><span class="k">Delivery</span><div class="v">Proctored <small>online, or Pearson test centre</small></div></div>
+          <div class="fact"><span class="k">Fee</span><div class="v">$125 USD <small>per attempt</small></div></div>
+          <div class="fact"><span class="k">Validity</span><div class="v">12 months <small>from pass date</small></div></div>
+          <div class="fact"><span class="k">Penalty for guessing</span><div class="v">None <small>unanswered = incorrect, so always select something</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 COURSES FIRST -->
+    <section class="sheet" id="sheet-02">
+      <div class="titleblock">
+        <div>
+          <span class="sheetno">SHEET 02 / 10</span>
+          <h2>Courses to Complete First</h2>
+        </div>
+        <div class="scale">SCOPE: PREREQUISITES</div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Access path</span>
+        <p>CCA-F currently sits inside Anthropic's Partner Network — booking requires a partner-affiliated account and a self-attestation that you've completed the foundational courses on Anthropic Academy (Skilljar). The academy itself is free and open to anyone, partner or not. Below is the current course lineup — click any card to open it.</p>
+      </div>
+
+      <p class="subhead">Primary — required for attestation</p>
+      <div class="course-grid">
+        <a class="course-card" href="https://anthropic.skilljar.com/ai-fluency-framework-foundations" target="_blank" rel="noopener">
+          <div class="course-top">
+            <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.3"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M17 13v8M13 17h8"/></svg></div>
+            <svg class="course-ext" viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.6"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </div>
+          <h4>AI Fluency: Framework &amp; Foundations</h4>
+          <span class="level-pill">Level 100</span>
+          <p>Learn to collaborate with AI systems effectively, efficiently, ethically, and safely.</p>
+        </a>
+
+        <a class="course-card" href="https://anthropic.skilljar.com/claude-101" target="_blank" rel="noopener">
+          <div class="course-top">
+            <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.3"><path d="M12 21s-7-4.35-9.5-8.5C.7 8.6 3 5 6.5 5c2 0 3.2 1 3.5 2 0 0 0-2 3.5-2 0 0 0 0 0 0"/><path d="M12 5s0 2 3.5 2c3.5 0 5.8 3.6 4 7.5C17 18.65 12 21 12 21"/><path d="M7 5l1 3h8l1-3"/></svg></div>
+            <svg class="course-ext" viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.6"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </div>
+          <h4>Claude 101</h4>
+          <span class="level-pill">Level 100</span>
+          <p>Use Claude for everyday work tasks, understand core features, and explore resources for more advanced learning.</p>
+        </a>
+
+        <a class="course-card" href="https://anthropic.skilljar.com/claude-with-the-anthropic-api" target="_blank" rel="noopener">
+          <div class="course-top">
+            <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.3"><path d="M8 13a4 4 0 118 0c0 2.5-2 3-2 5"/><path d="M10 21h4"/></svg></div>
+            <svg class="course-ext" viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.6"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </div>
+          <h4>Building with the Claude API</h4>
+          <span class="level-pill">Level 100–200</span>
+          <p>Working with Anthropic models using the Claude API — from authentication, prompt engineering, and evaluations through tool use, RAG, agents, and production patterns.</p>
+        </a>
+
+        <a class="course-card" href="https://anthropic.skilljar.com/claude-in-amazon-bedrock" target="_blank" rel="noopener">
+          <div class="course-top">
+            <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.3"><circle cx="9" cy="9" r="3.2"/><path d="M15.5 15.5L21 21"/></svg></div>
+            <svg class="course-ext" viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.6"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </div>
+          <h4>Claude with Amazon Bedrock</h4>
+          <span class="level-pill">Level 100–200</span>
+          <p>Working with Anthropic models through Amazon Bedrock — setup and foundational concepts through tool use, RAG, agents, and production patterns.</p>
+        </a>
+
+        <a class="course-card" href="https://anthropic.skilljar.com/claude-with-google-vertex" target="_blank" rel="noopener">
+          <div class="course-top">
+            <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.3"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg></div>
+            <svg class="course-ext" viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.6"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </div>
+          <h4>Claude on Google Cloud</h4>
+          <span class="level-pill">Level 100–200</span>
+          <p>Working with Anthropic models on Google Cloud — setup and foundational concepts through tool use, RAG, agents, and production patterns.</p>
+        </a>
+
+        <a class="course-card featured" href="https://anthropic.skilljar.com/introduction-to-model-context-protocol" target="_blank" rel="noopener">
+          <div class="course-top">
+            <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.3"><circle cx="6" cy="6" r="2.3"/><circle cx="18" cy="6" r="2.3"/><circle cx="6" cy="18" r="2.3"/><circle cx="18" cy="18" r="2.3"/><path d="M8 6h8M6 8v8M18 8v8M8 18h8"/></svg></div>
+            <svg class="course-ext" viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.6"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </div>
+          <h4>Introduction to Model Context Protocol</h4>
+          <span class="level-pill">Level 200</span>
+          <p>Build MCP servers and clients from scratch using Python. Master tools, resources, and prompts to connect Claude with external services.</p>
+        </a>
+
+        <a class="course-card" href="https://anthropic.skilljar.com/claude-code-in-action" target="_blank" rel="noopener">
+          <div class="course-top">
+            <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.3"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M8 9l-2.5 3L8 15M13 9l2.5 3L13 15"/></svg></div>
+            <svg class="course-ext" viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.6"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </div>
+          <h4>Claude Code in Action</h4>
+          <span class="level-pill">Level 200</span>
+          <p>Integrate Claude Code into development workflows — context management, hooks, custom commands, and the Agent SDK.</p>
+        </a>
+      </div>
+
+      <p class="subhead" style="margin-top:30px;">Good to have — deepen specific domains</p>
+      <div class="course-grid">
+        <a class="course-card secondary" href="https://anthropic.skilljar.com/claude-code-101" target="_blank" rel="noopener">
+          <div class="course-top">
+            <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.3"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M7 9h10M7 13h6"/></svg></div>
+            <svg class="course-ext" viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.6"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </div>
+          <h4>Claude Code 101</h4>
+          <span class="level-pill">Level 100</span>
+          <p>The on-ramp before Claude Code in Action — installation through everyday use of the coding agent.</p>
+        </a>
+
+        <a class="course-card secondary" href="https://anthropic.skilljar.com/introduction-to-agent-skills" target="_blank" rel="noopener">
+          <div class="course-top">
+            <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.3"><path d="M12 3l2.6 5.9L21 9.8l-4.6 4.3L17.6 21 12 17.6 6.4 21l1.2-6.9L3 9.8l6.4-.9L12 3z"/></svg></div>
+            <svg class="course-ext" viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.6"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </div>
+          <h4>Introduction to Agent Skills</h4>
+          <span class="level-pill">Level 200</span>
+          <p>Build, configure, and share reusable Skills that Claude automatically applies to the right tasks.</p>
+        </a>
+
+        <a class="course-card secondary" href="https://anthropic.skilljar.com/introduction-to-subagents" target="_blank" rel="noopener">
+          <div class="course-top">
+            <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.3"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M12 7v5M12 12L5 16M12 12l7 4"/></svg></div>
+            <svg class="course-ext" viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.6"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </div>
+          <h4>Introduction to Subagents</h4>
+          <span class="level-pill">Level 200</span>
+          <p>Use and create subagents in Claude Code to manage context, delegate tasks, and build specialised workflows.</p>
+        </a>
+
+        <a class="course-card secondary" href="https://anthropic.skilljar.com/model-context-protocol-advanced-topics" target="_blank" rel="noopener">
+          <div class="course-top">
+            <div class="course-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.3"><circle cx="6" cy="6" r="2.3"/><circle cx="18" cy="6" r="2.3"/><circle cx="6" cy="18" r="2.3"/><circle cx="18" cy="18" r="2.3"/><path d="M8 6h8M6 8v8M18 8v8M8 18h8"/><path d="M12 9v6"/></svg></div>
+            <svg class="course-ext" viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.6"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </div>
+          <h4>Model Context Protocol: Advanced Topics</h4>
+          <span class="level-pill">Level 300</span>
+          <p>Sampling, notifications, file system access, and transport mechanisms for production MCP servers.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 03 SIX SCENARIOS -->
+    <section class="sheet" id="sheet-03">
+      <div class="titleblock">
+        <div>
+          <span class="sheetno">SHEET 03 / 10</span>
+          <h2>The 6 Exam Scenarios</h2>
+        </div>
+        <div class="scale">SCOPE: CASE<br>CONTEXTS</div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Random draw</span>
+        <p>Every exam form is built from a fixed pool of six production scenarios. Your exam draws <strong>4 of the 6</strong> at random and hangs roughly 15 questions on each. You never know in advance which four you'll get — so the safe strategy is to know all six cold. Each card below names what the scenario is really probing, not just what it sounds like on the surface.</p>
+        <div class="scenario-grid">
+          <div class="scenario">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.4"><circle cx="12" cy="8" r="3"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>
+            <span class="tag">SCENARIO 01</span>
+            <h4>Customer Support Resolution Agent</h4>
+            <p>An MCP-tooled agent handling returns, billing and account issues via get_customer, lookup_order, process_refund, escalate_to_human.</p>
+            <p class="tests">Tests whether you gate irreversible actions structurally, not just word the prompt more carefully.</p>
+            <div class="dchips-sm">
+              <span class="dchip-sm" style="background:#1D4E76;">D1</span>
+              <span class="dchip-sm" style="background:#296190;">D2</span>
+              <span class="dchip-sm" style="background:#4a90bc;">D5</span>
+            </div>
+          </div>
+          <div class="scenario">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.4"><rect x="3" y="4" width="18" height="14" rx="1"/><path d="M8 10l-2 2 2 2M16 10l2 2-2 2"/></svg>
+            <span class="tag">SCENARIO 02</span>
+            <h4>Code Generation with Claude Code</h4>
+            <p>Generation, refactoring, debugging and docs — with real calls on Plan Mode vs. direct execution and where config actually lives.</p>
+            <p class="tests">Tests judgment about complexity, not syntax — plan first when a task has more than one valid approach.</p>
+            <div class="dchips-sm">
+              <span class="dchip-sm" style="background:#33719f;">D3</span>
+              <span class="dchip-sm" style="background:#4a90bc;">D5</span>
+            </div>
+          </div>
+          <div class="scenario">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.4"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M12 7v5M12 12L5 16M12 12l7 4"/></svg>
+            <span class="tag">SCENARIO 03</span>
+            <h4>Multi-Agent Research System</h4>
+            <p>A coordinator delegates to search, analysis and synthesis subagents to produce a cited report.</p>
+            <p class="tests">Tests whether you trace a coverage gap back to the coordinator's decomposition, not to a subagent that "failed."</p>
+            <div class="dchips-sm">
+              <span class="dchip-sm" style="background:#1D4E76;">D1</span>
+              <span class="dchip-sm" style="background:#296190;">D2</span>
+              <span class="dchip-sm" style="background:#4a90bc;">D5</span>
+            </div>
+          </div>
+          <div class="scenario">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.4"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            <span class="tag">SCENARIO 04</span>
+            <h4>Developer Productivity with Claude</h4>
+            <p>Exploring an unfamiliar codebase with Read, Write, Bash, Grep, Glob, plus MCP servers.</p>
+            <p class="tests">Tests tool-selection discipline — Grep vs. Glob vs. Edit — and giving each agent only what it needs.</p>
+            <div class="dchips-sm">
+              <span class="dchip-sm" style="background:#1D4E76;">D1</span>
+              <span class="dchip-sm" style="background:#296190;">D2</span>
+              <span class="dchip-sm" style="background:#33719f;">D3</span>
+            </div>
+          </div>
+          <div class="scenario">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.4"><path d="M6 3v4M18 3v4M4 8h16v13H4z"/><path d="M4 12h16"/></svg>
+            <span class="tag">SCENARIO 05</span>
+            <h4>Claude Code for CI/CD</h4>
+            <p>Headless Claude wired into a pipeline for automated review, test generation and PR feedback.</p>
+            <p class="tests">Tests non-interactive-flag fluency, and keeping a review agent from marking its own homework.</p>
+            <div class="dchips-sm">
+              <span class="dchip-sm" style="background:#33719f;">D3</span>
+              <span class="dchip-sm" style="background:#3d80ad;">D4</span>
+            </div>
+          </div>
+          <div class="scenario">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.4"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5"/></svg>
+            <span class="tag">SCENARIO 06</span>
+            <h4>Structured Data Extraction</h4>
+            <p>Pulling fields from unstructured documents into a validated schema before they hit downstream systems.</p>
+            <p class="tests">Tests the gap between a shape error and a semantic error — and knowing when a field should just be empty.</p>
+            <div class="dchips-sm">
+              <span class="dchip-sm" style="background:#3d80ad;">D4</span>
+              <span class="dchip-sm" style="background:#4a90bc;">D5</span>
+            </div>
+          </div>
+        </div>
+        <p class="note">◈ Domain chips point back to Sheet 04 — the concepts behind each chip are covered there once, not repeated here.</p>
+      </div>
+    </section>
+
+    <!-- 04 FIVE DOMAINS -->
+    <section class="sheet" id="sheet-04">
+      <div class="titleblock">
+        <div>
+          <span class="sheetno">SHEET 04 / 10</span>
+          <h2>Diving Into the 5 Domains</h2>
+        </div>
+        <div class="scale">SCOPE: CONTENT<br>WEIGHTING</div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Floor plan — weighted by exam share</span>
+        <p>Every question belongs to one of five domains. The floor plan below sizes each "room" by its share of the exam — the bigger the room, the more it's worth studying first.</p>
+
+        <div class="floorplan-wrap">
+          <svg viewBox="0 0 1000 260" xmlns="http://www.w3.org/2000/svg">
+            <line x1="0" y1="26" x2="1000" y2="26" stroke="#8a7a58" stroke-width="1"/>
+            <line x1="0" y1="18" x2="0" y2="34" stroke="#8a7a58" stroke-width="1"/>
+            <line x1="1000" y1="18" x2="1000" y2="34" stroke="#8a7a58" stroke-width="1"/>
+            <!-- D1 27% -->
+            <g>
+              <rect x="0" y="46" width="266" height="180" fill="#1D4E76" stroke="#0e2438" stroke-width="2"/>
+              <text x="16" y="72" fill="#f6f1e4" font-family="IBM Plex Mono, monospace" font-size="12">D1</text>
+              <text x="16" y="100" fill="#f6f1e4" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Agentic</text>
+              <text x="16" y="118" fill="#f6f1e4" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Architecture &amp;</text>
+              <text x="16" y="136" fill="#f6f1e4" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Orchestration</text>
+              <text x="16" y="205" fill="#8fd0ec" font-family="IBM Plex Mono, monospace" font-size="26" font-weight="600">27%</text>
+            </g>
+            <!-- D2 18% -->
+            <g>
+              <rect x="270" y="46" width="177" height="180" fill="#296190" stroke="#0e2438" stroke-width="2"/>
+              <text x="286" y="72" fill="#f6f1e4" font-family="IBM Plex Mono, monospace" font-size="12">D2</text>
+              <text x="286" y="100" fill="#f6f1e4" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Tool Design</text>
+              <text x="286" y="118" fill="#f6f1e4" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">&amp; MCP</text>
+              <text x="286" y="136" fill="#f6f1e4" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Integration</text>
+              <text x="286" y="205" fill="#8fd0ec" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600">18%</text>
+            </g>
+            <!-- D3 20% -->
+            <g>
+              <rect x="451" y="46" width="197" height="180" fill="#33719f" stroke="#0e2438" stroke-width="2"/>
+              <text x="467" y="72" fill="#f6f1e4" font-family="IBM Plex Mono, monospace" font-size="12">D3</text>
+              <text x="467" y="100" fill="#f6f1e4" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Claude Code</text>
+              <text x="467" y="118" fill="#f6f1e4" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Config &amp;</text>
+              <text x="467" y="136" fill="#f6f1e4" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Workflows</text>
+              <text x="467" y="205" fill="#8fd0ec" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600">20%</text>
+            </g>
+            <!-- D4 20% -->
+            <g>
+              <rect x="652" y="46" width="197" height="180" fill="#3d80ad" stroke="#0e2438" stroke-width="2"/>
+              <text x="668" y="72" fill="#f6f1e4" font-family="IBM Plex Mono, monospace" font-size="12">D4</text>
+              <text x="668" y="100" fill="#f6f1e4" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Prompt Eng. &amp;</text>
+              <text x="668" y="118" fill="#f6f1e4" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Structured</text>
+              <text x="668" y="136" fill="#f6f1e4" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Output</text>
+              <text x="668" y="205" fill="#8fd0ec" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600">20%</text>
+            </g>
+            <!-- D5 15% -->
+            <g>
+              <rect x="853" y="46" width="147" height="180" fill="#4a90bc" stroke="#0e2438" stroke-width="2"/>
+              <text x="869" y="72" fill="#f6f1e4" font-family="IBM Plex Mono, monospace" font-size="12">D5</text>
+              <text x="869" y="100" fill="#f6f1e4" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="600">Context</text>
+              <text x="869" y="118" fill="#f6f1e4" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="600">Mgmt &amp;</text>
+              <text x="869" y="136" fill="#f6f1e4" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="600">Reliability</text>
+              <text x="869" y="205" fill="#8fd0ec" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600">15%</text>
+            </g>
+            <!-- doorways -->
+            <rect x="264" y="126" width="10" height="4" fill="#f6f1e4"/>
+            <rect x="445" y="126" width="10" height="4" fill="#f6f1e4"/>
+            <rect x="646" y="126" width="10" height="4" fill="#f6f1e4"/>
+            <rect x="847" y="126" width="10" height="4" fill="#f6f1e4"/>
+          </svg>
+        </div>
+
+        <p class="note" style="margin-top:14px;">◈ D1 alone is nearly a third of the exam — if study time is short, protect time for agentic architecture first, then split the rest evenly. Click a room below for the must-know points.</p>
+      </div>
+
+      <div class="domain-detail-list">
+
+        <details class="domain-detail">
+          <summary>
+            <span class="dd-swatch" style="background:#1D4E76;"></span>
+            <span class="dd-title">D1 · Agentic Architecture &amp; Orchestration</span>
+            <span class="dd-pct">27%</span>
+            <span class="case-toggle">+</span>
+          </summary>
+          <div class="dd-body">
+            <p class="dd-intent">The loop, who's allowed to spawn whom, and where enforcement actually has to live.</p>
+            <ul>
+              <li>The agentic loop runs reason → tool call → tool_result appended → repeat until <code>stop_reason</code> is <code>end_turn</code> — never trust parsed "I'm done" text as the signal</li>
+              <li>The <code>Task</code> tool spawns subagents; the coordinator's allowed tools must literally include it</li>
+              <li>Parallel subagents means several <code>Task</code> calls in one turn, not one subagent per turn in sequence</li>
+              <li>A coverage gap almost always traces back to the coordinator's decomposition, not to any one subagent</li>
+              <li>For anything financial or identity-critical: prompt wording is probabilistic (~95–99%), programmatic prerequisites and hooks are deterministic — pick deterministic</li>
+              <li>Subagents never auto-inherit context — pass it explicitly, <code>fork_session</code> to branch, or resume to continue</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="domain-detail">
+          <summary>
+            <span class="dd-swatch" style="background:#296190;"></span>
+            <span class="dd-title">D2 · Tool Design &amp; MCP Integration</span>
+            <span class="dd-pct">18%</span>
+            <span class="case-toggle">+</span>
+          </summary>
+          <div class="dd-body">
+            <p class="dd-intent">Whether the model can tell your tools apart, and whether failure looks like failure.</p>
+            <ul>
+              <li>Tool descriptions are the #1 signal for correct selection — purpose, input/output, and how it differs from lookalikes, before reaching for examples or a router</li>
+              <li>MCP errors need a categorised payload — transient, validation, permission, business — never a flat "operation failed" string</li>
+              <li>An empty result isn't an error — "ran fine, found nothing" and "failed to run" are different states</li>
+              <li>Fewer, well-scoped tools per agent beats one large shared toolbox</li>
+              <li><code>Grep</code> = file contents, <code>Glob</code> = file paths, <code>Edit</code> needs a unique anchor — fall back to Read+Write when it isn't unique</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="domain-detail">
+          <summary>
+            <span class="dd-swatch" style="background:#33719f;"></span>
+            <span class="dd-title">D3 · Claude Code Configuration &amp; Workflows</span>
+            <span class="dd-pct">20%</span>
+            <span class="case-toggle">+</span>
+          </summary>
+          <div class="dd-body">
+            <p class="dd-intent">Where a rule belongs, and when to plan before touching any code.</p>
+            <ul>
+              <li>CLAUDE.md hierarchy: user-level (local only) → project-level (synced) → directory-level (scoped) — a new teammate missing conventions usually means they were set at the wrong level</li>
+              <li>Conventions spanning scattered directories belong in <code>.claude/rules/*.md</code> with glob frontmatter, not one CLAUDE.md per folder</li>
+              <li>Slash commands are single files for explicit invocation; Skills are folders Claude reaches for on its own</li>
+              <li>Plan Mode for anything architectural, multi-file, or with more than one valid approach; direct execution for simple, well-scoped fixes</li>
+              <li><code>-p</code> / <code>--print</code> is the only non-interactive flag — reach for it whenever a pipeline "hangs waiting for input"</li>
+              <li>CI review should run from an independent instance, never the session that generated the code</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="domain-detail">
+          <summary>
+            <span class="dd-swatch" style="background:#3d80ad;"></span>
+            <span class="dd-title">D4 · Prompt Engineering &amp; Structured Output</span>
+            <span class="dd-pct">20%</span>
+            <span class="case-toggle">+</span>
+          </summary>
+          <div class="dd-body">
+            <p class="dd-intent">Getting a reliable shape out of the model, then catching what shape alone can't.</p>
+            <ul>
+              <li>Vague instructions ("be conservative") get interpreted inconsistently — replace with explicit, concrete criteria</li>
+              <li>Few-shot means 3–5 diverse examples in <code>&lt;examples&gt;</code> tags, including at least one "what NOT to flag" case</li>
+              <li><code>tool_use</code> + JSON Schema only catches shape errors — wrong values still need a separate validation layer</li>
+              <li>Nullable fields for information that may genuinely not exist, so the model reports absence instead of guessing</li>
+              <li>Batch API trades a latency SLA for ~50% cost savings — never for blocking or pre-merge workflows</li>
+              <li>A bigger context window doesn't fix multi-file review quality — split into per-file passes plus one integration pass</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="domain-detail">
+          <summary>
+            <span class="dd-swatch" style="background:#4a90bc;"></span>
+            <span class="dd-title">D5 · Context Management &amp; Reliability</span>
+            <span class="dd-pct">15%</span>
+            <span class="case-toggle">+</span>
+          </summary>
+          <div class="dd-body">
+            <p class="dd-intent">Keeping long-running, multi-agent work honest when things run long or go wrong.</p>
+            <ul>
+              <li>Models attend best to the start and end of context ("lost in the middle") — put summaries up top, use clear section headers</li>
+              <li>Keep critical facts (amounts, dates, IDs) in their own block, not folded into a paraphrased summary</li>
+              <li>Escalate on explicit request or ambiguous policy — never rely on self-reported confidence or sentiment as a stand-in</li>
+              <li>Structured error propagation between agents: failure type, what was attempted, partial results, alternatives — never silent suppression, never a full stop</li>
+              <li>Aggregate accuracy can hide a bad segment — measure by document type or field, not just overall</li>
+            </ul>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- 05 OUT OF SCOPE -->
+    <section class="sheet" id="sheet-05">
+      <div class="titleblock">
+        <div>
+          <span class="sheetno">SHEET 05 / 10</span>
+          <h2>Domains That Aren't Part of This Exam</h2>
+        </div>
+        <div class="scale">SCOPE: BOUNDARY</div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Site boundary — don't spend prep time beyond it</span>
+        <p>Because CCA-F is scoped tightly to the five domains on Sheet 04, some adjacent-sounding topics never actually appear. Calling these out early saves the team from over-studying the wrong material. Several of these are real, important Claude capabilities — just not what this exam assesses.</p>
+      </div>
+
+      <div class="scope-grid">
+        <div class="scope-card">
+          <div class="scope-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#c1573a" stroke-width="1.4"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+            <div><h3>Model Internals &amp; Training</h3><span class="scope-count">4 topics</span></div>
+          </div>
+          <ul>
+            <li>Fine-tuning Claude models or training custom models</li>
+            <li>Claude's internal architecture, training process, or model weights</li>
+            <li>Constitutional AI, RLHF, or safety training methodologies</li>
+            <li>Embedding models or vector database implementation details</li>
+          </ul>
+        </div>
+
+        <div class="scope-card">
+          <div class="scope-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#c1573a" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9h18M7 13h4"/></svg>
+            <div><h3>API &amp; Account Mechanics</h3><span class="scope-count">6 topics</span></div>
+          </div>
+          <ul>
+            <li>Claude API authentication, billing, or account management</li>
+            <li>Streaming API implementation or server-sent events</li>
+            <li>Rate limiting, quotas, or API pricing calculations</li>
+            <li>OAuth, API key rotation, or authentication protocol details</li>
+            <li>Prompt caching implementation details (beyond knowing it exists)</li>
+            <li>Token counting algorithms or tokenization specifics</li>
+          </ul>
+        </div>
+
+        <div class="scope-card">
+          <div class="scope-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#c1573a" stroke-width="1.4"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg>
+            <div><h3>Deployment &amp; Platform Specifics</h3><span class="scope-count">3 topics</span></div>
+          </div>
+          <ul>
+            <li>Deploying or hosting MCP servers (infrastructure, networking, container orchestration)</li>
+            <li>Specific cloud provider configurations (AWS, GCP, Azure)</li>
+            <li>Detailed implementation of specific programming languages or frameworks (beyond what's needed for tool and schema configuration)</li>
+          </ul>
+        </div>
+
+        <div class="scope-card">
+          <div class="scope-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#c1573a" stroke-width="1.4"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            <div><h3>Capabilities Not Tested Here</h3><span class="scope-count">3 topics</span></div>
+          </div>
+          <ul>
+            <li>Computer use (browser automation, desktop interaction)</li>
+            <li>Vision / image analysis capabilities</li>
+            <li>Performance benchmarking or model comparison metrics</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="note" style="margin-top:14px;">◈ 16 topics across 4 clusters — good to reference back to if the team starts drifting into implementation-detail rabbit holes during study time.</p>
+    </section>
+
+    <!-- 06 STUDY PLAN -->
+    <section class="sheet" id="sheet-06">
+      <div class="titleblock">
+        <div>
+          <span class="sheetno">SHEET 06 / 10</span>
+          <h2>Structured Prep Plan &amp; Resources</h2>
+        </div>
+        <div class="scale">SCOPE: SEQUENCE</div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Suggested flow — based on our own experience</span>
+        <p>Treat this as a sequence of gates rather than a fixed calendar — move to the next step once the previous one feels solid.</p>
+
+        <div class="stepflow">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h4>Complete all the given courses</h4>
+              <p>Work through every course on Sheet 02 — primary and good-to-have — and actually attempt the quiz at the end of each one. The quizzes are a quick, honest check of whether the material landed.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h4>Read the official exam guide, thoroughly</h4>
+              <p>Anthropic's own exam guide is the best starting point for understanding everything about the exam — format, domains, weighting, expectations — straight from the source before layering on third-party material. It's downloadable from the <a href="https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification#ccarf-prep" target="_blank" rel="noopener" class="inline-link">CCA-F certification &amp; prep page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a> on Anthropic Partner Academy.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h4>Work through the domain curriculum on Claude Certification Guide</h4>
+              <p>
+                <a href="https://claudecertificationguide.com/learn" target="_blank" rel="noopener" class="inline-link">claudecertificationguide.com/learn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+                breaks all 5 exam domains into detailed sub-domains — each with an explanation, what you're expected to understand, key concepts, common exam distractors and traps, and a practice scenario.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <h4>Run the mock exams on the same portal</h4>
+              <p>
+                <a href="https://claudecertificationguide.com/learn" target="_blank" rel="noopener" class="inline-link">claudecertificationguide.com/learn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+                also offers two timed mock formats: a <strong>quick mock</strong> (28 questions, weighted to match real domain proportions) and a <strong>full mock</strong> that mirrors the real exam.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <h4>Drill practice questions on CertSafari</h4>
+              <p>
+                <a href="https://www.certsafari.com/anthropic/claude-certified-architect-foundations" target="_blank" rel="noopener" class="inline-link">certsafari.com — Claude Certified Architect Foundations <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+                has 450+ practice questions. Practice by domain or across all domains, choose how many questions you want, and run timed exams (results + explanations at the end) or an untimed review mode (feedback after each question).
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">6</div>
+            <div class="step-body">
+              <h4>Also practise on our internal exam prep platform</h4>
+              <p>
+                <a href="https://claude-learning.simform.solutions/" target="_blank" rel="noopener" class="inline-link">claude-learning.simform.solutions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+                — another resource for mock practice, alongside the two above.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="eyebrow">A note on the two mock platforms</span>
+        <p>Mocks on Claude Certification Guide mostly draw from the topics, key concepts, and exam traps written up in their own curriculum notes — a good way to sanity-check your understanding, but somewhat predictable once you've read the docs. CertSafari has stronger question coverage at a good difficulty level and is comparatively less predictable — the more you practice on it, the more it pays off.</p>
+        <p class="note">◈ Prefer timed, full-length mocks over quick or untimed ones wherever possible — they're the closest thing to the real 120-minute exam feel.</p>
+
+        <span class="eyebrow" style="margin-top:20px; display:block;">Other useful resources</span>
+        <ul class="checklist">
+          <li>
+            <span class="box"></span>
+            <span><a href="https://code.claude.com/docs/" target="_blank" rel="noopener" class="inline-link">code.claude.com/docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a> — the official Claude docs. Best place for a deep dive on anything the courses or curriculum notes didn't fully cover.</span>
+          </li>
+          <li>
+            <span class="box"></span>
+            <span><a href="https://mukesh-simform.github.io/claude-certified-architect-guide/" target="_blank" rel="noopener" class="inline-link">mukesh-simform.github.io/claude-certified-architect-guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a> — a condensed quick-reference guide. Great for revision, especially in the last 1–2 days before the exam.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07 REPEAT PATTERNS -->
+    <section class="sheet" id="sheet-07">
+      <div class="titleblock">
+        <div>
+          <span class="sheetno">SHEET 07 / 10</span>
+          <h2>Commonly Asked Questions / Scenarios</h2>
+        </div>
+        <div class="scale">SCOPE: FROM<br>EXPERIENCE</div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Case files — from our own attempts</span>
+        <p>Ten recurring situations the exam likes to test. In each one, the exam offers a fix that sounds reasonable but treats the symptom instead of the cause — the real answer usually sits one layer deeper, in the architecture rather than the wording.</p>
+      </div>
+
+      <div class="case-list">
+
+        <details class="case">
+          <summary><span class="case-num">01</span><span class="case-symptom">An agent occasionally skips a mandatory verification step right before doing something risky.</span><span class="case-toggle">+</span></summary>
+          <div class="case-body">
+            <div class="trap"><span class="tag">The trap</span>Rewording the prompt to sound firmer or more insistent.</div>
+            <div class="fix"><span class="tag">The fix</span>A programmatic prerequisite gate — the action is structurally incapable of firing without it.</div>
+          </div>
+        </details>
+
+        <details class="case">
+          <summary><span class="case-num">02</span><span class="case-symptom">Two tools have near-identical, minimal descriptions, and the model keeps grabbing the wrong one.</span><span class="case-toggle">+</span></summary>
+          <div class="case-body">
+            <div class="trap"><span class="tag">The trap</span>Jumping straight to few-shot examples or bolting on a routing layer.</div>
+            <div class="fix"><span class="tag">The fix</span>First move is always to differentiate the tool descriptions themselves.</div>
+          </div>
+        </details>
+
+        <details class="case">
+          <summary><span class="case-num">03</span><span class="case-symptom">First-contact resolution is below target — the agent over-escalates easy tickets and under-escalates hard ones.</span><span class="case-toggle">+</span></summary>
+          <div class="case-body">
+            <div class="trap"><span class="tag">The trap</span>Bolting on confidence scores or sentiment analysis.</div>
+            <div class="fix"><span class="tag">The fix</span>Explicit escalation criteria plus few-shot examples, written into the system prompt.</div>
+          </div>
+        </details>
+
+        <details class="case">
+          <summary><span class="case-num">04</span><span class="case-symptom">A convention needs to apply across files scattered through many directories — test files sitting next to source, say.</span><span class="case-toggle">+</span></summary>
+          <div class="case-body">
+            <div class="trap"><span class="tag">The trap</span>Dropping a CLAUDE.md into every directory that needs it.</div>
+            <div class="fix"><span class="tag">The fix</span>One rule in <code>.claude/rules/</code>, matched with a glob pattern.</div>
+          </div>
+        </details>
+
+        <details class="case">
+          <summary><span class="case-num">05</span><span class="case-symptom">Every subagent under a coordinator reports success individually, yet overall topic coverage is incomplete.</span><span class="case-toggle">+</span></summary>
+          <div class="case-body">
+            <div class="trap"><span class="tag">The trap</span>Blaming one subagent's execution and trying to "fix" it in isolation.</div>
+            <div class="fix"><span class="tag">The fix</span>Look at the coordinator's decomposition — this is a planning failure, not an execution one.</div>
+          </div>
+        </details>
+
+        <details class="case">
+          <summary><span class="case-num">06</span><span class="case-symptom">A subagent times out mid-task. What should travel back up the chain?</span><span class="case-toggle">+</span></summary>
+          <div class="case-body">
+            <div class="trap"><span class="tag">The trap</span>Suppressing the failure silently, or killing the whole workflow outright.</div>
+            <div class="fix"><span class="tag">The fix</span>Structured error context: failure type, what was attempted, any partial results, and alternatives.</div>
+          </div>
+        </details>
+
+        <details class="case">
+          <summary><span class="case-num">07</span><span class="case-symptom">Leadership wants a blocking, latency-sensitive workflow moved to the Batch API to cut cost.</span><span class="case-toggle">+</span></summary>
+          <div class="case-body">
+            <div class="trap"><span class="tag">The trap</span>Migrating the whole workflow for the savings.</div>
+            <div class="fix"><span class="tag">The fix</span>Only the latency-tolerant parts move to Batch — anything blocking or time-sensitive stays synchronous.</div>
+          </div>
+        </details>
+
+        <details class="case">
+          <summary><span class="case-num">08</span><span class="case-symptom">A multi-file PR review comes back with uneven depth and findings that contradict each other.</span><span class="case-toggle">+</span></summary>
+          <div class="case-body">
+            <div class="trap"><span class="tag">The trap</span>Reaching for a bigger model or a larger context window.</div>
+            <div class="fix"><span class="tag">The fix</span>Split into one pass per file, then a single cross-file integration pass to reconcile.</div>
+          </div>
+        </details>
+
+        <details class="case">
+          <summary><span class="case-num">09</span><span class="case-symptom">tool_use with a strict JSON schema still comes back the right shape but the wrong content.</span><span class="case-toggle">+</span></summary>
+          <div class="case-body">
+            <div class="trap"><span class="tag">The trap</span>Assuming a tighter schema will eventually catch it.</div>
+            <div class="fix"><span class="tag">The fix</span>It's a semantic error, not a shape error — add a validation layer (e.g. Pydantic) on top.</div>
+          </div>
+        </details>
+
+        <details class="case">
+          <summary><span class="case-num">10</span><span class="case-symptom">An extraction field comes back empty because the source document never had that value — and the model guesses one anyway.</span><span class="case-toggle">+</span></summary>
+          <div class="case-body">
+            <div class="trap"><span class="tag">The trap</span>Marking the field required to force compliance.</div>
+            <div class="fix"><span class="tag">The fix</span>Make the field nullable — absence is a valid, honest answer.</div>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- 08 DIFFICULTY -->
+    <section class="sheet" id="sheet-08">
+      <div class="titleblock">
+        <div>
+          <span class="sheetno">SHEET 08 / 10</span>
+          <h2>Question Difficulty Breakdown</h2>
+        </div>
+        <div class="scale">SCOPE: FROM<br>EXPERIENCE</div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Felt difficulty, by share of the exam</span>
+        <p>Roughly how the 60 questions felt to us, split across three difficulty bands.</p>
+
+        <div class="pie-wrap">
+          <svg viewBox="0 0 240 240" class="pie-svg" role="img" aria-label="Difficulty pie chart: 20% easy, 50% medium, 30% hard">
+            <g transform="translate(120,120) rotate(-90)">
+              <circle r="80" fill="none" stroke="#8fd0ec" stroke-width="46"
+                stroke-dasharray="100.53 402.12" stroke-dashoffset="0"/>
+              <circle r="80" fill="none" stroke="#e3a23c" stroke-width="46"
+                stroke-dasharray="251.33 251.32" stroke-dashoffset="-100.53"/>
+              <circle r="80" fill="none" stroke="#c1573a" stroke-width="46"
+                stroke-dasharray="150.80 351.85" stroke-dashoffset="-351.86"/>
+            </g>
+            <text x="120" y="115" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600" fill="#1c2430">60</text>
+            <text x="120" y="133" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8a7a58">QUESTIONS</text>
+          </svg>
+
+          <div class="pie-legend">
+            <div class="pie-item"><span class="pie-swatch" style="background:#8fd0ec;"></span><div><div class="pie-label">Easy <span class="pie-pct">20%</span></div><div class="pie-desc">Fair recall, low ambiguity, one clearly correct option.</div></div></div>
+            <div class="pie-item"><span class="pie-swatch" style="background:#e3a23c;"></span><div><div class="pie-label">Medium <span class="pie-pct">50%</span></div><div class="pie-desc">Needs applied judgement — the bulk of the exam sits here.</div></div></div>
+            <div class="pie-item"><span class="pie-swatch" style="background:#c1573a;"></span><div><div class="pie-label">Hard <span class="pie-pct">30%</span></div><div class="pie-desc">Genuinely tempting distractors, tight scenario constraints.</div></div></div>
+          </div>
+        </div>
+
+        <p class="note">◈ These numbers aren't precise measurements — no scorecard tells you which band a question fell in. They're our rounded, shared impression across attempts, offered as a feel for the exam rather than a guarantee.</p>
+      </div>
+    </section>
+
+    <!-- 09 EXAM DAY -->
+    <section class="sheet" id="sheet-09">
+      <div class="titleblock">
+        <div>
+          <span class="sheetno">SHEET 09 / 10</span>
+          <h2>Things to Take Care of on Exam Day</h2>
+        </div>
+        <div class="scale">SCOPE: LOGISTICS</div>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Delivered via Pearson OnVUE — treat every point below as literal</span>
+        <p>Online proctoring fails people on logistics far more often than on content. Nothing here is optional — each card below covers one stage, roughly in the order you'll hit it.</p>
+      </div>
+
+      <div class="day-grid">
+        <div class="day-card">
+          <div class="day-head">
+            <div class="day-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.3"><path d="M9 4h6a1 1 0 011 1v1H8V5a1 1 0 011-1z"/><rect x="5" y="6" width="14" height="15" rx="1.5"/><path d="M9 12h6M9 16h4"/></svg></div>
+            <h3>Before Exam Day</h3>
+          </div>
+          <ul class="checklist">
+            <li><span class="box"></span>Run the system test on the exact computer, webcam, and network you'll use — 24–48 hours ahead, not the morning of</li>
+            <li><span class="box"></span>Confirm your device meets minimum requirements: webcam, mic, stable broadband, permitted OS/browser</li>
+            <li><span class="box"></span>Confirm the name on your booking matches your government photo ID exactly</li>
+            <li><span class="box"></span>Clear the desk of notes, second monitors, phones, smartwatches</li>
+          </ul>
+        </div>
+
+        <div class="day-card">
+          <div class="day-head">
+            <div class="day-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.3"><rect x="3" y="6" width="18" height="12" rx="1.5"/><circle cx="8.5" cy="12" r="2"/><path d="M13 10h5M13 14h3"/></svg></div>
+            <h3>Acceptable ID</h3>
+          </div>
+          <ul class="checklist">
+            <li><span class="box"></span>One current, unexpired, government-issued ID with photo and signature — passport, driver's licence, national ID, or military ID</li>
+            <li><span class="box"></span>In India specifically: a PAN card is not accepted — carry a driving licence, passport, or other valid government-issued photo ID instead</li>
+            <li><span class="box"></span>Paper, photocopied, or purely digital IDs are generally not accepted — check the exact list on Pearson VUE's ID policy page for your country</li>
+          </ul>
+        </div>
+
+        <div class="day-card">
+          <div class="day-head">
+            <div class="day-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.3"><rect x="3" y="7" width="13" height="10" rx="1.5"/><path d="M16 10.5l5-2.5v9l-5-2.5z"/></svg></div>
+            <h3>System &amp; Camera Setup</h3>
+          </div>
+          <ul class="checklist">
+            <li><span class="box"></span>Check-in is a 3-step photo capture: your ID card, then 4 shots of your device from left/right/front/back, then a selfie</li>
+            <li><span class="box"></span>Prefer an external/connected webcam over your laptop's built-in one — the proctor may ask you to pick it up and pan it around your workspace</li>
+            <li><span class="box"></span>Close every non-essential app, email client, and browser tab before launching — some exams run in a locked-down browser</li>
+            <li><span class="box"></span>Disconnect secondary monitors — only the display running the exam is permitted</li>
+            <li><span class="box"></span>Make sure no one else can enter the room or see your screen — this can end the session on the spot</li>
+          </ul>
+        </div>
+
+        <div class="day-card">
+          <div class="day-head">
+            <div class="day-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.3"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <h3>During the Exam — Proctor Rules</h3>
+          </div>
+          <ul class="checklist">
+            <li><span class="box"></span>In-exam chat reaches your proctor for content/process issues only — they can't pause, extend, or fix your device or network</li>
+            <li><span class="box"></span>Stay inside webcam view at all times, unless the exam explicitly offers an approved break</li>
+            <li><span class="box"></span>No physical scratch paper — if a digital whiteboard is offered in-platform, that's the only note-taking surface allowed</li>
+            <li><span class="box"></span>No talking aloud, no outside help, no phone within reach</li>
+            <li><span class="box"></span>The full session is recorded, audio and video, for integrity review</li>
+          </ul>
+        </div>
+
+        <div class="day-card">
+          <div class="day-head">
+            <div class="day-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.3"><path d="M9 18h6M12 3a5 5 0 015 5c0 2.5-1.8 3.5-2.5 4.5-.5.7-.5 1.5-.5 2.5h-4c0-1-.1-1.8-.5-2.5C8.8 11.5 7 10.5 7 8a5 5 0 015-5z"/></svg></div>
+            <h3>Answering Strategy</h3>
+          </div>
+          <ul class="checklist">
+            <li><span class="box"></span>Stuck on a question? Make your best guess, eliminate obvious distractors with the strikethrough tool, flag it, and move on</li>
+            <li><span class="box"></span>This guarantees you have an answer locked in even if you run out of time to come back to it</li>
+          </ul>
+        </div>
+
+        <div class="day-card">
+          <div class="day-head">
+            <div class="day-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.3"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.6 18a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></div>
+            <h3>If Something Goes Wrong</h3>
+          </div>
+          <ul class="checklist">
+            <li><span class="box"></span>Computer freezes or disconnects? Close and relaunch OnVUE from your downloads folder — don't blindly reboot</li>
+            <li><span class="box"></span>Issues persist? Use the customer service channel listed on your exam program's Pearson VUE page</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 QNA -->
+    <section class="sheet" id="sheet-10">
+      <div class="titleblock">
+        <div>
+          <span class="sheetno">SHEET 10 / 10</span>
+          <h2>Q&amp;A</h2>
+        </div>
+        <div class="scale">SCOPE: OPEN<br>FLOOR</div>
+      </div>
+      <div class="card" style="text-align:center; padding:50px 28px;">
+        <div class="qna-icons" aria-hidden="true">
+          <span class="qna-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.5"><path d="M12 17h.01M9.5 9a2.5 2.5 0 115 .5c0 1.5-1.2 1.8-1.8 2.5-.4.4-.4.8-.4 1.3"/><circle cx="12" cy="12" r="10"/></svg></span>
+          <span class="qna-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.5"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.6 18a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></span>
+          <span class="qna-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1c2430" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></span>
+        </div>
+        <span class="eyebrow">Open floor</span>
+        <h3 style="font-size:26px;">Questions, concerns, war stories?</h3>
+        <p style="max-width:520px; margin:0 auto;">That's the roadmap. Let's talk through anything that's still unclear.</p>
+      </div>
+    </section>
+
+    <footer class="end">CCA-F ROADMAP &amp; PREP GUIDE — INTERNAL SESSION MATERIAL — NOT AN OFFICIAL ANTHROPIC DOCUMENT</footer>
+  </main>
+</div>
+
+<script>
+  const links = document.querySelectorAll('#navlist a');
+  const sections = Array.from(links).map(l => document.querySelector(l.getAttribute('href')));
+  function setActive(){
+    let idx = 0;
+    const y = window.scrollY + window.innerHeight * 0.3;
+    sections.forEach((s, i) => { if(s && s.offsetTop <= y) idx = i; });
+    links.forEach((l, i) => l.classList.toggle('active', i === idx));
+  }
+  document.addEventListener('scroll', setActive, {passive:true});
+  window.addEventListener('resize', setActive);
+  setActive();
+</script>
+</body>
+</html>
